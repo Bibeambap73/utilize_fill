@@ -130,7 +130,7 @@ function daily(){const m=f.m||D.months[D.months.length-1];
  $("#dt").textContent="Utilization รายวัน · "+(m?ml(m):"");
  const g=grp(sel(true).filter(r=>r.m===m),r=>r[0]),ks=[...g.keys()].sort((a,b)=>a-b);
  if(!ks.length){$("#dy").innerHTML='<div class="mut">ไม่มีข้อมูล</div>';return}
- const W=700,H=200,L=30,R=8,T=16,B=24,ph=H-T-B,gw=(W-L-R)/ks.length,um=Math.max(1.1,...ks.map(k=>g.get(k).v/g.get(k).c*1.05));
+ const W=700,H=200,L=44,R=8,T=16,B=24,ph=H-T-B,gw=(W-L-R)/ks.length,um=Math.max(1.1,...ks.map(k=>g.get(k).v/g.get(k).c*1.05));
  const y=u=>T+ph*(1-u/um);let s=`<svg viewBox="0 0 ${W} ${H}"><line x1="${L}" x2="${W-R}" y1="${y(1)}" y2="${y(1)}" stroke="#d33" stroke-dasharray="4 3"/><text x="${L-4}" y="${y(1)+4}" text-anchor="end">100%</text>`;
  ks.forEach((k,i)=>{const a=g.get(k),u=a.v/a.c,x=L+i*gw;
   s+=`<rect x="${x+gw*.15}" y="${y(u)}" width="${gw*.7}" height="${T+ph-y(u)}" fill="${col(u)}" rx="2"/>`;
